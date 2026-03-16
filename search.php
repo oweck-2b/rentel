@@ -14,8 +14,11 @@ get_header();
 		<header class="mb-10">
 			<h1 class="text-4xl font-bold text-gray-900 mb-2">
 				<?php
-				/* translators: %s: search query. */
-				printf( esc_html__( 'Search Results for: %s', 'rentel' ), '<span class="text-primary-600">' . get_search_query() . '</span>' );
+				printf(
+					/* translators: %s: search query. */
+					esc_html__( 'Search Results for: %s', 'rentel' ),
+					'<span class="text-primary-600">' . esc_html( get_search_query() ) . '</span>'
+				);
 				?>
 			</h1>
 		</header>

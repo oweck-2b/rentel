@@ -101,17 +101,19 @@ get_header();
 			</div>
 
 			<?php
-			$featured_query = new WP_Query(
-				array(
-					'post_type'           => 'post',
-					'posts_per_page'      => 6,
-					'post__in'            => get_option( 'sticky_posts' ) ?: array( 0 ),
-					'ignore_sticky_posts' => true,
-				)
-			);
+			$sticky_posts = get_option( 'sticky_posts', array() );
 
-			// Fallback to latest posts if no stickies.
-			if ( ! $featured_query->have_posts() ) {
+			if ( ! empty( $sticky_posts ) ) {
+				$featured_query = new WP_Query(
+					array(
+						'post_type'           => 'post',
+						'posts_per_page'      => 6,
+						'post__in'            => $sticky_posts,
+						'ignore_sticky_posts' => true,
+					)
+				);
+			} else {
+				// No stickies — show the latest posts.
 				$featured_query = new WP_Query(
 					array(
 						'post_type'      => 'post',
