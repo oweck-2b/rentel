@@ -1,0 +1,12 @@
+{
+  "name": "rentel",
+  "version": "1.0.0",
+  "description": "Rentel – a WordPress rental theme built with Tailwind CSS",
+  "scripts": {
+    "build": "tailwindcss -i ./src/css/style.css -o ./assets/css/style.css --minify",
+    "watch": "tailwindcss -i ./src/css/style.css -o ./assets/css/style.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.1"
+  }
+}
